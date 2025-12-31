@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Direct Pickup Orders</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Order for Pickup</h1>
+
+    <section>
+      <h2>Menu</h2>
+      <div id="menu" class="grid"></div>
+    </section>
+
+    <section class="card">
+      <h2>Your Cart</h2>
+      <div id="cart"></div>
+      <div class="row">
+        <strong>Total:</strong> <span id="total">$0.00</span>
+      </div>
+    </section>
+
+    <!-- Netlify Form -->
+    <form name="pickup-orders" method="POST" data-netlify="true" action="/thank-you.html" class="card" Netlify>
+      <input type="hidden" name="form-name" value="pickup-orders" />
+
+      <!-- This will be filled by JS -->
+      <input type="hidden" name="order_items" id="order_items" />
+      <input type="hidden" name="order_total" id="order_total" />
+
+      <h2>Customer Details</h2>
+
+      <label>
+        Name
+        <input name="customer_name" required />
+      </label>
+
+      <label>
+        Phone
+        <input name="customer_phone" required />
+      </label>
+
+      <label>
+        Pickup time
+        <input name="pickup_time" placeholder="e.g. 6:30pm" required />
+      </label>
+
+      <label>
+        Notes (allergies etc.)
+        <textarea name="notes"></textarea>
+      </label>
+
+      <div class="row gap">
+        <button type="submit">Place Order (Pay on pickup)</button>
+
+        <!-- Optional: Stripe Payment Link button -->
+        <a class="btn secondary" href="https://buy.stripe.com/YOUR_PAYMENT_LINK" target="_blank" rel="noreferrer">
+          Pay Now (Stripe)
+        </a>
+      </div>
+
+      <p class="muted">
+        If you choose Pay Now, please still submit the form so the kitchen receives your order.
+      </p>
+    </form>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
